@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maple & Oak Cafe — Riverside, Vermont</title>
+  <meta name="description" content="A cozy neighborhood cafe in Riverside, Vermont. Locally roasted coffee, fresh-baked pastries, and simple, honest food." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --espresso: #2C1A0E;
+      --espresso-mid: #4A2E1A;
+      --espresso-light: #6B4226;
+      --cream: #F5EDD9;
+      --cream-dark: #EAD9BB;
+      --cream-darker: #D9C49A;
+      --sage: #6B7C5C;
+      --sage-light: #8A9E78;
+      --sage-pale: #EEF2EA;
+      --warm-white: #FDFAF4;
+      --text-dark: #1E120A;
+      --text-mid: #4A3424;
+      --text-light: #7A6050;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      background-color: var(--warm-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(44, 26, 14, 0.96);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--sage-light); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-dark);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--sage-light); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background-color: var(--espresso);
+      background-image:
+        radial-gradient(ellipse at 30% 60%, rgba(107, 66, 38, 0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 30%, rgba(107, 124, 92, 0.15) 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--warm-white));
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage-light);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(138, 158, 120, 0.4);
+      padding: 6px 16px;
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--cream-darker);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(245, 237, 217, 0.7);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--sage);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover { background: var(--sage-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(245, 237, 217, 0.35);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      background: rgba(245, 237, 217, 0.08);
+    }
+
+    /* SECTIONS */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      color: var(--espresso);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--text-light);
+      max-width: 520px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    /* ABOUT STRIP */
+    .about {
+      background: var(--cream);
+      padding: 70px 5%;
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-mid);
+      margin-bottom: 1rem;
+      line-height: 1.85;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--warm-white);
+      border: 1px solid var(--cream-darker);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--espresso);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* MENU */
+    .menu { background: var(--warm-white); max-width: 100%; }
+
+    .menu-inner { max-width: 1100px; margin: 0 auto; }
+
+    .menu-header { margin-bottom: 3rem; }
+
+    .menu-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      border-bottom: 1px solid var(--cream-darker);
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-light);
+      padding: 10px 20px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    .tab-btn:hover { color: var(--espresso-mid); }
+
+    .tab-btn.active {
+      color: var(--espresso);
+      font-weight: 500;
+      border-bottom-color: var(--sage);
+    }
+
+    .menu-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      margin-top: 0;
+      background: var(--cream-darker);
+      border: 1px solid var(--cream-darker);
+    }
+
+    .menu-grid.active { display: grid; }
+
+    .menu-item {
+      background: var(--warm-white);
+      padding: 1.6rem 1.8rem;
+    }
+
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--espresso);
+      margin-bottom: 0.35rem;
+    }
+
+    .item-desc {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+
+    .item-price {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--sage);
+    }
+
+    .item-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--sage-pale);
+      color: var(--sage);
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-left: 0.5rem;
+    }
+
+    /* HOURS & LOCATION */
+    .hours-location {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+
+    .hours-location .section-title { color: var(--cream); }
+    .hours-location .section-label { color: var(--sage-light); }
+
+    .hl-grid {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .hours-list { list-style: none; }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(245, 237, 217, 0.12);
+      font-size: 0.95rem;
+    }
+
+    .hours-list li:last-child { border-bottom: none; }
+
+    .day { color: rgba(245, 237, 217, 0.6); font-size: 0.875rem; }
+    .time { color: var(--cream); }
+    .closed { color: rgba(245, 237, 217, 0.3); font-style: italic; }
+
+    .location-card {
+      background: rgba(245, 237, 217, 0.06);
+      border: 1px solid rgba(245, 237, 217, 0.12);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+
+    .location-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1.25rem;
+    }
+
+    .location-detail {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: flex-start;
+    }
+
+    .location-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      opacity: 0.5;
+    }
+
+    .location-detail p {
+      font-size: 0.9rem;
+      color: rgba(245, 237, 217, 0.75);
+      line-height: 1.6;
+    }
+
+    .map-placeholder {
+      margin-top: 1.5rem;
+      background: rgba(245, 237, 217, 0.05);
+      border: 1px solid rgba(245, 237, 217, 0.1);
+      border-radius: 4px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-placeholder span {
+      font-size: 0.8rem;
+      color: rgba(245, 237, 217, 0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* CONTACT */
+    .contact { background: var(--cream); }
+
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info { padding-top: 0.5rem; }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: 1px solid var(--cream-darker);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon-wrap svg { width: 16px; height: 16px; }
+
+    .contact-item-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .contact-item-value a {
+      color: var(--espresso-mid);
+      text-decoration: none;
+    }
+
+    .contact-item-value a:hover { color: var(--sage); }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border: 1px solid var(--cream-darker);
+      border-radius: 4px;
+      background: var(--warm-white);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--espresso-light);
+      color: var(--espresso);
+    }
+
+    .social-link svg { width: 16px; height: 16px; }
+
+    /* CONTACT FORM */
+    .contact-form-wrap {
+      background: var(--warm-white);
+      border: 1px solid var(--cream-darker);
+      border-radius: 6px;
+      padding: 2.5rem;
+    }
+
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--espresso);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--cream-darker);
+      border-radius: 4px;
+      background: var(--warm-white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--sage);
+    }
+
+    .form-group textarea { height: 110px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--espresso);
+      color: var(--cream);
+      border: none;
+      padding: 13px;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover { background: var(--espresso-mid); }
+
+    /* FOOTER */
+    footer {
+      background: var(--espresso);
+      padding: 3rem 5%;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-logo span { color: var(--sage-light); }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: rgba(245, 237, 217, 0.45);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(245, 237, 217, 0.4);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--sage-light); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(245, 237, 217, 0.2);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--espresso);
+        padding: 1rem 5% 1.5rem;
+        gap: 0;
+      }
+      .nav-links.open li a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(245,237,217,0.08); }
+      .nav-toggle { display: flex; }
+
+      .about-inner,
+      .hl-grid,
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .about-stats { grid-template-columns: 1fr 1fr; }
+
+      section { padding: 60px 5%; }
+
+      .hero { padding: 120px 5% 100px; }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats { grid-template-columns: 1fr; }
+      .menu-tabs { gap: 0; }
+      .tab-btn { padding: 10px 14px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Maple <span>&</span> Oak</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Est. 2011 &nbsp;·&nbsp; Riverside, Vermont</div>
+      <h1>Where every cup<br>feels like <em>coming home</em></h1>
+      <p class="hero-sub">A neighborhood cafe tucked into the heart of Riverside. We roast our own beans, bake from scratch each morning, and believe good food is best shared slowly.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn-primary">See the Menu</a>
+        <a href="#hours" class="btn-outline">Find Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Rooted in the neighborhood</h2>
+        <p>Maple & Oak began as a small dream between two friends — a former baker and a coffee obsessive — who wanted Riverside to have a place that felt genuinely welcoming. We opened our doors in 2011, and haven't looked back.</p>
+        <p>Everything you'll find here is made with care: our beans are sourced from small-batch farms and roasted just down the road in Montpelier, our pastries come out of the oven before 6am, and our lunch menu changes with the seasons.</p>
+        <p>We know our regulars by name, and we'd love to know yours.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">13+</div>
+          <div class="stat-label">Years in the neighborhood</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Local farms we source from</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">~60</div>
+          <div class="stat-label">Pastries baked daily</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Espresso blend, perfected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-inner">
+      <div class="menu-header">
+        <div class="section-label">What we make</div>
+        <h2 class="section-title">The Menu</h2>
+        <p class="section-sub">Simple, honest food. We rotate specials with the season — ask your server what's fresh today.</p>
+        <div class="menu-tabs">
+          <button class="tab-btn active" data-tab="coffee">Coffee</button>
+          <button class="tab-btn" data-tab="pastries">Pastries</button>
+          <button class="tab-btn" data-tab="breakfast">Breakfast</button>
+          <button class="tab-btn" data-tab="lunch">Lunch</button>
+        </div>
+      </div>
+
+      <!-- COFFEE -->
+      <div class="menu-grid active" id="tab-coffee">
+        <div class="menu-item">
+          <div class="item-name">House Espresso</div>
+          <div class="item-desc">Our Riverside Blend — dark chocolate, dried cherry, and a clean finish. Single or double.</div>
+          <div class="item-price">$3.50 / $4.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Cortado</div>
+          <div class="item-desc">Equal parts espresso and steamed whole milk. Short, balanced, and quietly satisfying.</div>
+          <div class="item-price">$4.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Flat White</div>
+          <div class="item-desc">Ristretto pulls over silky microfoam. Stronger than a latte, smoother than you'd expect.</div>
+          <div class="item-price">$5.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Latte</div>
+          <div class="item-desc">12 oz of steamed milk and one shot pulled long. Vanilla, hazelnut, or maple syrup on request.</div>
+          <div class="item-price">$5.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Pour Over</div>
+          <div class="item-desc">Single-origin, rotating weekly. Ask us what's on today — we always know where it's from.</div>
+          <div class="item-price">$5.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Maple Latte <span class="item-tag">Signature</span></div>
+          <div class="item-desc">Vermont maple syrup, whole milk, and two ristretto shots. Our most-ordered drink since 2014.</div>
+          <div class="item-price">$6.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Cold Brew</div>
+          <div class="item-desc">Steeped 18 hours. Poured over ice, served straight or with a splash of cream.</div>
+          <div class="item-price">$5.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Drip Coffee</div>
+          <div class="item-desc">Freshly brewed, refills always welcome. A reliable cup for a long morning.</div>
+          <div class="item-price">$3.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Matcha Latte</div>
+          <div class="item-desc">Ceremonial-grade matcha whisked with oat milk. Lightly sweetened with honey.</div>
+          <div class="item-price">$5.50</div>
+        </div>
+      </div>
+
+      <!-- PASTRIES -->
+      <div class="menu-grid" id="tab-pastries">
+        <div class="menu-item">
+          <div class="item-name">Morning Croissant</div>
+          <div class="item-desc">Laminated in-house over two days. Shatters beautifully. Eat it while it's still warm.</div>
+          <div class="item-price">$4.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Brown Butter Almond Tart</div>
+          <div class="item-desc">Shortcrust shell, frangipane filling, toasted slivered almonds. A seasonal favorite.</div>
+          <div class="item-price">$5.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Cardamom Morning Bun <span class="item-tag">Popular</span></div>
+          <div class="item-desc">Rolled in orange zest sugar, spiced with green cardamom. Sells out before 9am most days.</div>
+          <div class="item-price">$4.50</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Blueberry Scone</div>
+          <div class="item-desc">Wild Maine blueberries, lemon zest, turbinado crust. Available while they last.</div>
+          <div class="item-price">$4.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Espresso Brownie</div>
+          <div class="item-desc">Dense, fudgy, with a shot of espresso baked in. Slightly undersweetened — in the best way.</div>
+          <div class="item-price">$4.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Banana Walnut Loaf</div>
+          <div class="item-desc">A proper slice, not a doorstop. Toasted walnuts, ripe banana, a hint of cinnamon.</div>
+          <div class="item-price">$3.50</div>
+        </div>
+      </div>
+
+      <!-- BREAKFAST -->
+      <div class="menu-grid" id="tab-breakfast">
+        <div class="menu-item">
+          <div class="item-name">Avocado Toast</div>
+          <div class="item-desc">Sourdough from Ridgeline Bakery, smashed avocado, lemon, red pepper flakes, flaky salt.</div>
+          <div class="item-price">$11.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Soft Scramble Plate</div>
+          <div class="item-desc">Three eggs from Orchard Hill Farm, crème fraîche, chives, served with buttered toast.</div>
+          <div class="item-price">$13.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Granola Bowl <span class="item-tag">Vegetarian</span></div>
+          <div class="item-desc">House-toasted oat granola, whole-milk yogurt, seasonal fruit compote, drizzle of local honey.</div>
+          <div class="item-price">$11.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Smoked Salmon Bagel</div>
+          <div class="item-desc">House-made cream cheese, capers, shaved red onion, dill on a sesame bagel.</div>
+          <div class="item-price">$15.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Breakfast Sandwich</div>
+          <div class="item-desc">Egg, aged cheddar, and your choice of bacon or roasted tomato on a toasted brioche roll.</div>
+          <div class="item-price">$12.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Seasonal Frittata</div>
+          <div class="item-desc">Ask your server — it changes weekly with what's coming in from our farm partners.</div>
+          <div class="item-price">Market price</div>
+        </div>
+      </div>
+
+      <!-- LUNCH -->
+      <div class="menu-grid" id="tab-lunch">
+        <div class="menu-item">
+          <div class="item-name">The Maple & Oak Sandwich</div>
+          <div class="item-desc">Roast turkey, sharp cheddar, apple slices, grainy mustard aioli, arugula on multigrain.</div>
+          <div class="item-price">$15.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Roasted Vegetable Tartine</div>
+          <div class="item-desc">Whipped ricotta, roasted seasonal vegetables, herb oil on thick-cut country bread.</div>
+          <div class="item-price">$14.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Tomato Soup &amp; Half Sandwich</div>
+          <div class="item-desc">Slow-roasted tomato bisque with half of any sandwich. A proper lunch combo.</div>
+          <div class="item-price">$16.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Grain Bowl <span class="item-tag">Vegetarian</span></div>
+          <div class="item-desc">Farro, roasted squash, pickled red onion, toasted pepitas, tahini dressing. Filling and bright.</div>
+          <div class="item-price">$15.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">Grilled Cheese</div>
+          <div class="item-desc">Three-cheese blend on sourdough with caramelized onion. Served with a small green salad.</div>
+          <div class="item-price">$13.00</div>
+        </div>
+        <div class="menu-item">
+          <div class="item-name">House Salad</div>
+          <div class="item-desc">Little gem lettuce, shaved radish, cucumber, dill, lemon vinaigrette. Add a soft egg for $2.</div>
+          <div class="item-price">$12.00</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOURS & LOCATION -->
+  <section class="hours-location" id="hours">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div class="section-label">Find us</div>
+      <h2 class="section-title">Hours &amp; Location</h2>
+      <div class="hl-grid">
+        <div>
+          <ul class="hours-list">
+            <li><span class="day">Monday</span><span class="time">7:00 am – 4:00 pm</span></li>
+            <li><span class="day">Tuesday</span><span class="time">7:00 am – 4:00 pm</span></li>
+            <li><span class="day">Wednesday</span><span class="time">7:00 am – 4:00 pm</span></li>
+            <li><span class="day">Thursday</span><span class="time">7:00 am – 4:00 pm</span></li>
+            <li><span class="day">Friday</span><span class="time">7:00 am – 5:00 pm</span></li>
+            <li><span class="day">Saturday</span><span class="time">8:00 am – 5:00 pm</span></li>
+            <li><span class="day">Sunday</span><span class="time">8:00 am – 3:00 pm</span></li>
+          </ul>
+          <p style="margin-top: 1.5rem; font-size: 0.85rem; color: rgba(245,237,217,0.4); font-style: italic;">Kitchen closes 30 minutes before closing. Last coffee orders taken at close.</p>
+        </div>
+        <div class="location-card">
+          <h3>Getting Here</h3>
+          <div class="location-detail">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--sage-light)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <p>14 Elm Street<br>Riverside, VT 05001</p>
+          </div>
+          <div class="location-detail">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--sage-light)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <p>We're two blocks from Riverside Town Green, next to the post office. Street parking is free on Elm.</p>
+          </div>
+          <div class="location-detail">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--sage-light)"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/></svg>
+            <p>Free WiFi available. Dogs welcome on the patio (seasonal, May–October).</p>
+          </div>
+          <div class="map-placeholder">
+            <span>Map placeholder — embed Google Maps here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get in touch</div>
+        <h2 class="section-title">We'd love to hear from you</h2>
+        <p class="section-sub" style="margin-bottom: 2.5rem;">For catering inquiries, private events, or just to say hello — reach out any time.</p>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--espresso-light)" stroke-width="1.5"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value"><a href="tel:+18025550143">(802) 555-0143</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--espresso-light)" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:hello@mapleandoakcafe.com">hello@mapleandoakcafe.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--espresso-light)" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">14 Elm Street, Riverside, VT 05001</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            Instagram
+          </a>
+          <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3>Send us a message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Catering inquiry, event, or just hello" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what's on your mind…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Maple <span>&</span> Oak Cafe</div>
+    <div class="footer-tagline">Good coffee. Honest food. Riverside's living room.</div>
+    <ul class="footer-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <div class="footer-copy">© 2024 Maple & Oak Cafe · 14 Elm Street, Riverside, VT 05001</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Menu tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabGrids = document.querySelectorAll('.menu-grid');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabGrids.forEach(g => g.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Smooth form submit (mock)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Message Sent!';
+      btn.style.background = 'var(--sage)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
